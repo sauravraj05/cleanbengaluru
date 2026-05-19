@@ -1,0 +1,77 @@
+@baseUrl = http://localhost:5000/api
+@token = replace_with_jwt
+
+### Health
+GET {{baseUrl}}/health
+
+### Register citizen
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Nikhil Kumar",
+  "email": "nikhil@example.com",
+  "password": "password123"
+}
+
+### Login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "citizen@cleanbengaluru.in",
+  "password": "password123"
+}
+
+### Current user
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### List reports with filters
+GET {{baseUrl}}/reports?category=WASTE&status=PENDING&page=1&limit=6&search=Indiranagar
+
+### Nearby reports
+GET {{baseUrl}}/reports?lat=12.9716&lng=77.5946&radiusKm=8
+
+### Analytics
+GET {{baseUrl}}/reports/analytics/summary
+
+### Create report
+POST {{baseUrl}}/reports
+Authorization: Bearer {{token}}
+Content-Type: multipart/form-data; boundary=cleanbengaluru
+
+--cleanbengaluru
+Content-Disposition: form-data; name="title"
+
+Overflowing waste bin
+--cleanbengaluru
+Content-Disposition: form-data; name="description"
+
+Waste has not been collected for three days near the apartment entrance.
+--cleanbengaluru
+Content-Disposition: form-data; name="category"
+
+WASTE
+--cleanbengaluru
+Content-Disposition: form-data; name="latitude"
+
+12.9716
+--cleanbengaluru
+Content-Disposition: form-data; name="longitude"
+
+77.5946
+--cleanbengaluru
+Content-Disposition: form-data; name="address"
+
+MG Road, Bengaluru
+--cleanbengaluru--
+
+### Admin update status
+PUT {{baseUrl}}/reports/report_id_here
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "status": "RESOLVED"
+}

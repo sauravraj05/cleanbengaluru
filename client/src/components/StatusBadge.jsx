@@ -1,0 +1,13 @@
+import { STATUS_META } from "../utils/constants";
+
+export default function StatusBadge({ status }) {
+  const meta = STATUS_META[status] || STATUS_META.PENDING;
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-md border px-2.5 py-1 text-xs font-semibold ${meta.className}`}
+    >
+      {meta.label}
+    </span>
+  );
+}
